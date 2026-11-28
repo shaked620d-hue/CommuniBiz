@@ -11,10 +11,10 @@ namespace DAL.Models
 
         [Required]
         [MaxLength(150)]
-        public string BusisnessName { get; set; } = string.Empty;
+        public string BusinessName { get; set; } = string.Empty;
 
         [MaxLength(1000)]
-        public string Dascription { get; set; } = string.Empty ;
+        public string Description { get; set; } = string.Empty ;
 
         [MaxLength(20)]
         public string Phone { get; set; } = string.Empty;

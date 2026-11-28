@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace DAL.Models
 {
@@ -14,7 +15,7 @@ namespace DAL.Models
 
         public int RecommenderId { get; set; }
         [ForeignKey(nameof(RecommenderId))]
-        public User? Recommeder { get; set; }
+        public User? Recommender { get; set; }
 
         [Required]
         [MaxLength(2000)]
@@ -24,7 +25,7 @@ namespace DAL.Models
         public DateOnly ExecutionDate { get; set; }
 
         // תאריך כתיבת ההמלצה
-        public DateTime RecommendationDate { get; set; } = DateTime.Now;
+        public DateTime RecommendationDate { get; set; } = DateTime.UtcNow;
 
         public SatisfactionLevel Rating { get; set; }
 
@@ -43,7 +44,9 @@ namespace DAL.Models
         [Range(1, 10)]
         public int ReliabilityScore { get; set; }
 
+
         //תמונות המצורפות להמלצה    
+        [JsonIgnore]
         public ICollection<RecommendationImage> Images { get; set; } = new List<RecommendationImage>();
 
 

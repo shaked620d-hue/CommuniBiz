@@ -11,19 +11,24 @@ namespace DAL
 
         public DbSet<User> Users { get; set; }
         public DbSet<Category> Categories { get; set; }
-        public DbSet<Business> Businesss { get; set; }
+        public DbSet<Business> Businesses { get; set; }
         public DbSet<Recommendation> Recommendations { get; set; }
-        public DbSet<RecommendationImage> RecommendationsImage { get; set; }
+        public DbSet<RecommendationImage> RecommendationsImages { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<Business>()
+                .HasOne(b => b.User)
+                .WithMany(u => u.Businesses)
+                .HasForeignKey(b => b.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             // מניעת שגיאת Multiple Cascade Paths ב-SQL Server:
-            // כאשר מוחקים משתמש, לא למחוק אוטומטית את ההמלצות שכתב (Restrict)
             modelBuilder.Entity<Recommendation>()
-                .HasOne(r => r.Recommeder)
+                .HasOne(r => r.Recommender)
                 .WithMany(u => u.Recommendations)
                 .HasForeignKey(r => r.RecommenderId)
                 .OnDelete(DeleteBehavior.Restrict);

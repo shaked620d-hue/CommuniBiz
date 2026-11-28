@@ -35,7 +35,7 @@ namespace DAL.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("BusisnessName")
+                    b.Property<string>("BusinessName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
@@ -43,7 +43,7 @@ namespace DAL.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Dascription")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -62,7 +62,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Businesss");
+                    b.ToTable("Businesses");
                 });
 
             modelBuilder.Entity("DAL.Models.Category", b =>
@@ -155,7 +155,7 @@ namespace DAL.Migrations
 
                     b.HasIndex("RecommendationId");
 
-                    b.ToTable("RecommendationsImage");
+                    b.ToTable("RecommendationsImages");
                 });
 
             modelBuilder.Entity("DAL.Models.User", b =>
@@ -213,7 +213,7 @@ namespace DAL.Migrations
                     b.HasOne("DAL.Models.User", "User")
                         .WithMany("Businesses")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -229,7 +229,7 @@ namespace DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.Models.User", "Recommeder")
+                    b.HasOne("DAL.Models.User", "Recommender")
                         .WithMany("Recommendations")
                         .HasForeignKey("RecommenderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -237,7 +237,7 @@ namespace DAL.Migrations
 
                     b.Navigation("Business");
 
-                    b.Navigation("Recommeder");
+                    b.Navigation("Recommender");
                 });
 
             modelBuilder.Entity("DAL.Models.RecommendationImage", b =>

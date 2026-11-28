@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 
 namespace DAL.Models
@@ -20,6 +21,7 @@ namespace DAL.Models
         public int RecommendationId { get; set; }
         [ForeignKey(nameof(RecommendationId))]
 
+        [JsonIgnore]
         public Recommendation? Recommendation{ get; set; }
         }
     }
