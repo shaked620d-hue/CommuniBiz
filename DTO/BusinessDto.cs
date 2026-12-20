@@ -14,7 +14,7 @@ namespace DTO
         public string CategoryName { get; set; } = string.Empty;
 
         public int UserId { get; set; }
-        public string UserName { get; set; } public string UserDescription { get; set; }
+        public string UserName { get; set; } = string.Empty;
 
         public List<RecommendationDto> Recommendations { get; set; } = new();
 

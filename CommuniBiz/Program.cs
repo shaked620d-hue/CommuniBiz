@@ -1,6 +1,8 @@
 using DAL;
 using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
+using BLL.Mapping;
+using AutoMapper;
 
 
 
@@ -23,6 +25,7 @@ builder.Services.AddScoped<IRecommendationRepository, RecommendationRepository>(
 builder.Services.AddScoped<IRecommendationImageRepository, RecommendationImageRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
