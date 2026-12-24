@@ -1,3 +1,6 @@
+using AutoMapper;
+using BLL.Mapping;
+using BLL.Services;
 using DAL;
 using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -18,11 +21,18 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
+builder.Services.AddScoped<IBusinessRepository, BusinessRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IRecommendationRepository, RecommendationRepository>();
 builder.Services.AddScoped<IRecommendationImageRepository, RecommendationImageRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
+// --- Shaked: Businesses & Categories ---
+builder.Services.AddScoped<IBusinessService, BusinessService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+
+
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
