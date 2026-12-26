@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{2
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL", "BLL\BLL.csproj", "{4FC50BF3-EE72-439C-8AAF-F95A298A815F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommuniBiz.Tests", "CommuniBiz.Tests\CommuniBiz.Tests.csproj", "{3930B38F-917B-42DC-AE02-2EC0C5D03168}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{4FC50BF3-EE72-439C-8AAF-F95A298A815F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4FC50BF3-EE72-439C-8AAF-F95A298A815F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4FC50BF3-EE72-439C-8AAF-F95A298A815F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3930B38F-917B-42DC-AE02-2EC0C5D03168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3930B38F-917B-42DC-AE02-2EC0C5D03168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3930B38F-917B-42DC-AE02-2EC0C5D03168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3930B38F-917B-42DC-AE02-2EC0C5D03168}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
