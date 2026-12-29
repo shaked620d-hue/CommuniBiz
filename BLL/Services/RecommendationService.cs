@@ -85,6 +85,27 @@ namespace BLL.Services
         {
             await _repository.DeleteAsync(id);
         }
+        public async Task<RecommendationDto?> AddImagesAsync(int recommendationId, IEnumerable<string> imagePaths)
+        {
+            var existing = await _repository.GetByIdAsync(recommendationId);
+            if (existing == null)
+                return null;
+
+            foreach (var path in imagePaths)
+            {
+                if (!string.IsNullOrWhiteSpace(path))
+                {
+                    await _imageRepository.AddAsync(new RecommendationImage
+                    {
+                        RecommendationId = recommendationId,
+                        Path = path
+                    });
+                }
+            }
+
+            return await GetByIdAsync(recommendationId);
+        }
+
 
     }
 }
