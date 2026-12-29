@@ -11,5 +11,7 @@ namespace BLL.Services
         Task<RecommendationDto> AddAsync(RecommendationPostDto dto);
         Task UpdateAsync(RecommendationUpdateDto dto);
         Task DeleteAsync(int id);
+        Task<RecommendationDto?> AddImagesAsync(int recommendationId, IEnumerable<string> imagePaths);
+
     }
 }
